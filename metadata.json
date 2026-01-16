@@ -1,0 +1,6 @@
+
+{
+  "name": "Fellowship Ledger",
+  "description": "A private, local-only financial tracker for fellowship groups. Zero network requirements. Anonymity-focused.",
+  "requestFramePermissions": []
+}

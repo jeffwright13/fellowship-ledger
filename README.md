@@ -15,13 +15,54 @@ A browser-only, privacy-first financial management application for fellowships a
 
 ## Quick Start
 
-### For End Users (No Installation Required)
+### For End Users (HTTP Server Required)
 
-The built application runs entirely in your browser with no server needed:
+The application requires a local HTTP server to run properly in your browser:
 
-1. **Download the latest release** from the GitHub repository
-2. **Extract the ZIP file** and open `dist/index.html` in any modern browser
-3. **Start using the app immediately** - all data is stored locally in your browser
+#### Option 1: Using npm (Recommended)
+```bash
+# Clone the repository
+git clone https://github.com/jeffwright13/fellowship-ledger.git
+cd fellowship-ledger
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+
+# Open your browser to http://localhost:3001
+```
+
+#### Option 2: Using Python (No npm required)
+```bash
+# Clone the repository
+git clone https://github.com/jeffwright13/fellowship-ledger.git
+cd fellowship-ledger
+
+# Start Python HTTP server
+# Python 3:
+python -m http.server 8000
+
+# Python 2:
+python -m SimpleHTTPServer 8000
+
+# Open your browser to http://localhost:8000/src/
+```
+
+#### Option 3: Using Any Static Server
+- Serve the `src/` directory with any HTTP server
+- Open to the root of the served directory
+- Examples: `live-server` extension, `http-server` npm package, etc.
+
+### Why HTTP Server Required
+
+The application uses:
+- **ES6 modules** for JavaScript imports
+- **External CDN resources** (React, Recharts, Tailwind CSS)
+- **Browser security policies** that prevent module loading from `file://` URLs
+
+**Direct file opening (`file://`) will not work** due to browser security restrictions on ES6 modules.
 
 ### For Developers
 
@@ -144,41 +185,51 @@ To create a standalone package for distribution:
    ```
 
 2. **Locate the built files**
-   - The built application is in the `dist/` directory
-   - `dist/index.html` is the main entry point
+   - The built application is in the `src/dist/` directory
+   - `src/dist/index.html` is the main entry point
    - All assets are bundled and self-contained
 
 3. **Package for distribution**
    ```bash
    # Create a ZIP file for distribution
-   zip fellowship-ledger.zip dist/
+   zip -r fellowship-ledger.zip src/dist/
    ```
 
 ### Distribution Options
 
-**Option 1: Direct File Sharing**
-- Share the `dist/` folder or ZIP file
-- Users open `index.html` directly in their browser
-- No installation or server required
-
-**Option 2: Static Hosting**
-- Deploy the `dist/` folder to any static hosting service
+**Option 1: Static Hosting**
+- Deploy the `src/dist/` folder to any static hosting service
 - GitHub Pages, Netlify, Vercel, or similar services
-- Works identically to local file opening
+- Works with proper HTTP serving
 
-**Option 3: Local Server (Optional)**
-- For development or testing with a local server:
+**Option 2: Local HTTP Server**
+- Users need to serve the files with a local HTTP server
+- Cannot open `index.html` directly due to ES6 module restrictions
+- Use any of the server options from the Quick Start section
+
+**Option 3: Development Mode**
+- For development or testing:
 - ```bash
   npm run preview  # Serves the built app locally
   ```
 
+### Important Note on Browser Security
+
+The built application **requires an HTTP server** and cannot be opened directly from the filesystem due to:
+- ES6 module security restrictions
+- External CDN dependencies
+- Browser CORS policies
+
+This is standard practice for modern web applications using JavaScript modules.
+
 ### Verification
 
 After building, verify the package works:
-1. Open `dist/index.html` in your browser
-2. Test adding transactions and viewing analytics
-3. Verify data import/export functionality
-4. Confirm responsive design on different screen sizes
+1. Serve `src/dist/` with an HTTP server (see Quick Start options)
+2. Open the served URL in your browser
+3. Test adding transactions and viewing analytics
+4. Verify data import/export functionality
+5. Confirm responsive design on different screen sizes
 
 ### Running Tests
 
